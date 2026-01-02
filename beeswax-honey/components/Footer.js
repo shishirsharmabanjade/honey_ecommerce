@@ -78,17 +78,24 @@ export default function Footer() {
       </div>
 
       {/* Cookie Notice */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-300 py-4 px-4 flex items-center justify-center gap-4 z-50">
-        <p className="text-gray-700 text-sm">
-          Please click Accept Cookies to continue to use the site.
-        </p>
-        <button className="bg-orange-500 text-white px-6 py-2 rounded hover:bg-orange-600 transition flex items-center gap-2">
-          ACCEPT ✓
-        </button>
-        <button className="bg-gray-200 text-gray-700 px-6 py-2 rounded hover:bg-gray-300 transition">
-          DECLINE
-        </button>
-      </div>
+    <div className="fixed bottom-0 left-0 w-full 
+  bg-white border-t border-gray-300 
+  py-2 px-4 flex items-center justify-center gap-3 
+  z-50 shadow-sm">
+
+  <p className="text-gray-700 text-xs">
+    We use cookies to improve your experience.
+  </p>
+
+  <button className="bg-orange-500 text-white px-3 py-1.5 text-xs rounded hover:bg-orange-600 transition flex items-center gap-1">
+    ACCEPT ✓
+  </button>
+
+  <button className="bg-gray-200 text-gray-700 px-3 py-1.5 text-xs rounded hover:bg-gray-300 transition">
+    DECLINE
+  </button>
+</div>
+
     </footer>
   )
 }
