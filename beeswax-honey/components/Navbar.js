@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useAuth } from '@/contexts/AuthContext'
 import LoginModal from './LoginModal'
+import ThemeToggle from './ThemeToggle'
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -12,7 +13,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="bg-[#f5e5d6] sticky top-0 z-50 border-b border-orange-200">
+      <nav className="bg-[#f5e5d6] dark:bg-gray-900 sticky top-0 z-50 border-b border-orange-200 dark:border-gray-700 transition-colors">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex justify-between items-center h-20">
             <Link href="/" className="flex items-center space-x-2">
@@ -28,54 +29,57 @@ export default function Navbar() {
                   }}
                 />
               </div>
-              <span className="text-2xl font-bold text-orange-700">BEESWAX</span>
+              <span className="text-2xl font-bold text-orange-700 dark:text-orange-400">BEESWAX</span>
             </Link>
 
             <div className="hidden md:flex items-center space-x-8">
-              <Link href="/" className="text-orange-600 font-medium hover:text-orange-700">
+              <Link href="/" className="text-orange-600 dark:text-orange-400 font-medium hover:text-orange-700 dark:hover:text-orange-300">
                 HOME
               </Link>
               <div className="relative group">
-                <button className="text-gray-700 font-medium hover:text-orange-600">
+                <button className="text-gray-700 dark:text-gray-300 font-medium hover:text-orange-600 dark:hover:text-orange-400">
                   SHOP ▾
                 </button>
               </div>
               <div className="relative group">
-                <button className="text-gray-700 font-medium hover:text-orange-600">
+                <button className="text-gray-700 dark:text-gray-300 font-medium hover:text-orange-600 dark:hover:text-orange-400">
                   PAGES ▾
                 </button>
               </div>
-              <Link href="/blog" className="text-gray-700 font-medium hover:text-orange-600">
+              <Link href="/blog" className="text-gray-700 dark:text-gray-300 font-medium hover:text-orange-600 dark:hover:text-orange-400">
                 BLOG
               </Link>
-              <Link href="/contact" className="text-gray-700 font-medium hover:text-orange-600">
+              <Link href="/contact" className="text-gray-700 dark:text-gray-300 font-medium hover:text-orange-600 dark:hover:text-orange-400">
                 CONTACT
               </Link>
             </div>
 
             <div className="hidden md:flex items-center space-x-6">
-              <button className="text-gray-700 hover:text-orange-600 relative">
+              {/* Dark Mode Toggle */}
+              <ThemeToggle />
+
+              <button className="text-gray-700 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-400 relative">
                 <i className="far fa-heart text-xl"></i>
-                <span className="absolute -top-2 -right-2 bg-gray-800 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                <span className="absolute -top-2 -right-2 bg-gray-800 dark:bg-gray-700 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">0</span>
               </button>
-              <button className="text-gray-700 hover:text-orange-600">
+              <button className="text-gray-700 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-400">
                 <i className="fas fa-magnifying-glass text-xl"></i>
               </button>
-              <button className="text-gray-700 hover:text-orange-600 relative">
+              <button className="text-gray-700 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-400 relative">
                 <i className="fas fa-shopping-cart text-xl"></i>
-                <span className="absolute -top-2 -right-2 bg-gray-800 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">0</span>
+                <span className="absolute -top-2 -right-2 bg-gray-800 dark:bg-gray-700 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">0</span>
               </button>
 
               {user ? (
                 <div className="relative group">
-                  <button className="text-gray-700 hover:text-orange-600 flex items-center gap-2">
+                  <button className="text-gray-700 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-400 flex items-center gap-2">
                     <i className="fas fa-user text-xl"></i>
                     <span className="text-sm font-medium">{user.name}</span>
                   </button>
-                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                     <button
                       onClick={logout}
-                      className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-orange-50"
+                      className="block w-full text-left px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-gray-700"
                     >
                       Logout
                     </button>
@@ -92,7 +96,7 @@ export default function Navbar() {
             </div>
 
             <button 
-              className="md:hidden text-2xl text-gray-700"
+              className="md:hidden text-2xl text-gray-700 dark:text-gray-300"
               onClick={() => setIsOpen(!isOpen)}
             >
               <i className="fas fa-bars"></i>
@@ -101,19 +105,22 @@ export default function Navbar() {
 
           {isOpen && (
             <div className="md:hidden pb-4 space-y-3">
-              <Link href="/" className="block text-orange-600 font-medium">HOME</Link>
-              <Link href="/shop" className="block text-gray-700">SHOP</Link>
-              <Link href="/pages" className="block text-gray-700">PAGES</Link>
-              <Link href="/blog" className="block text-gray-700">BLOG</Link>
-              <Link href="/contact" className="block text-gray-700">CONTACT</Link>
+              <Link href="/" className="block text-orange-600 dark:text-orange-400 font-medium">HOME</Link>
+              <Link href="/shop" className="block text-gray-700 dark:text-gray-300">SHOP</Link>
+              <Link href="/pages" className="block text-gray-700 dark:text-gray-300">PAGES</Link>
+              <Link href="/blog" className="block text-gray-700 dark:text-gray-300">BLOG</Link>
+              <Link href="/contact" className="block text-gray-700 dark:text-gray-300">CONTACT</Link>
+              <div className="pt-2">
+                <ThemeToggle />
+              </div>
               {user ? (
-                <button onClick={logout} className="block text-gray-700 w-full text-left">
+                <button onClick={logout} className="block text-gray-700 dark:text-gray-300 w-full text-left">
                   Logout
                 </button>
               ) : (
                 <button
                   onClick={() => setShowLoginModal(true)}
-                  className="block text-gray-700 w-full text-left"
+                  className="block text-gray-700 dark:text-gray-300 w-full text-left"
                 >
                   Login
                 </button>

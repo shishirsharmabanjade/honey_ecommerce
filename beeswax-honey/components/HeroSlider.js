@@ -39,8 +39,8 @@ export default function HeroSlider() {
     return () => clearInterval(timer)
   }, [slides.length])
 
-  return (
-    <section className="relative bg-gradient-to-r from-[#FFF5EB] to-[#FED7AA] overflow-hidden">
+ return (
+    <section className="hero-section relative bg-gradient-to-r from-[#FFF5EB] to-[#FED7AA] overflow-hidden">
       {/* Background Image */}
       {!bgError && (
         <div className="absolute inset-0 opacity-90">
