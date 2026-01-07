@@ -37,10 +37,27 @@ export default function Navbar() {
                 HOME
               </Link>
               <div className="relative group">
-                <button className="text-gray-700 dark:text-gray-300 font-medium hover:text-orange-600 dark:hover:text-orange-400">
-                  SHOP ▾
-                </button>
-              </div>
+  <button className="text-gray-700 dark:text-gray-300 font-medium hover:text-orange-600">
+    SHOP ▾
+  </button>
+  <div className="absolute left-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+    <Link href="/shop" className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-gray-700">
+      All Products
+    </Link>
+    <Link href="/shop?category=honey" className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-gray-700">
+      Honey
+    </Link>
+    <Link href="/shop?category=beeswax" className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-gray-700">
+      Beeswax
+    </Link>
+    <Link href="/shop?category=skincare" className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-gray-700">
+      Skincare
+    </Link>
+    <Link href="/shop?category=gift-sets" className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-gray-700">
+      Gift Sets
+    </Link>
+  </div>
+</div>
               <div className="relative group">
                 <button className="text-gray-700 dark:text-gray-300 font-medium hover:text-orange-600 dark:hover:text-orange-400">
                   PAGES ▾
