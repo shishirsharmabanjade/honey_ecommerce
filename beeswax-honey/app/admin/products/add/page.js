@@ -145,10 +145,10 @@ export default function AddProductPage() {
                 required
                 className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:border-orange-500"
               >
-                <option value="honey">Honey</option>
-                <option value="beeswax">Beeswax</option>
-                <option value="skincare">Skincare</option>
-                <option value="gift-sets">Gift Sets</option>
+                <option value="Eucalyptus Honey">Eucalyptus Honey</option>
+                <option value="Lychee Honey">Lychee Honey</option>
+                <option value="Sunflower Honey">Sunflower Honey</option>
+                <option value="Rapeseed Honey">Rapeseed Honey</option>
               </select>
             </div>
 

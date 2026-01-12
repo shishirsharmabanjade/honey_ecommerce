@@ -25,7 +25,7 @@ const ProductSchema = new mongoose.Schema({
   category: {
     type: String,
     required: true,
-    enum: ['honey', 'beeswax', 'skincare', 'gift-sets'],
+    enum: ['Eucalyptus Honey', 'Lychee Honey', 'Sunflower Honey', 'Rapeseed Honey'],
   },
   image: {
     type: String,

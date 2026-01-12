@@ -34,10 +34,10 @@ export default function ShopPage() {
 
   const categories = [
     { id: 'all', name: 'All Products' },
-    { id: 'honey', name: 'Honey' },
-    { id: 'beeswax', name: 'Beeswax' },
-    { id: 'skincare', name: 'Skincare' },
-    { id: 'gift-sets', name: 'Gift Sets' },
+    { id: 'Eucalyptus Honey', name: 'Eucalyptus Honey' },
+    { id: 'Lychee Honey', name: 'Lychee Honey' },
+    { id: 'Sunflower Honey', name: 'Sunflower Honey' },
+    { id: 'Rapeseed Honey', name: 'Rapeseed Honey' },
   ]
 
   return (

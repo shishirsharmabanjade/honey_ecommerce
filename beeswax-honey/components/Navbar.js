@@ -41,20 +41,20 @@ export default function Navbar() {
     SHOP ▾
   </button>
   <div className="absolute left-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-    <Link href="/shop" className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-gray-700">
+    <Link href="/shop" className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-500 dark:hover:bg-gray-700">
       All Products
     </Link>
-    <Link href="/shop?category=honey" className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-gray-700">
-      Honey
+    <Link href="/shop?category=Eucalyptus Honey" className="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-orange-500 dark:hover:bg-gray-700">
+      Eucalyptus Honey
     </Link>
-    <Link href="/shop?category=beeswax" className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-gray-700">
-      Beeswax
+    <Link href="/shop?category=Lychee Honey" className="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-orange-500 dark:hover:bg-gray-700">
+      Lychee Honey
     </Link>
-    <Link href="/shop?category=skincare" className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-gray-700">
-      Skincare
+    <Link href="/shop?category=Sunflower Honey" className="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-orange-500 dark:hover:bg-gray-700">
+      Sunflower Honey
     </Link>
-    <Link href="/shop?category=gift-sets" className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-gray-700">
-      Gift Sets
+    <Link href="/shop?category=Rapeseed Honey" className="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-orange-500 dark:hover:bg-gray-700">
+     Rapeseed Honey
     </Link>
   </div>
 </div>
