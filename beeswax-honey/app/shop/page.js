@@ -7,6 +7,7 @@ export default function ShopPage() {
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [category, setCategory] = useState('all')
+  const [sortBy, setSortBy] = useState('default')
 
   useEffect(() => {
     fetchProducts()
@@ -32,6 +33,26 @@ export default function ShopPage() {
     }
   }
 
+  // Sort products based on selected option
+  const getSortedProducts = () => {
+    let sorted = [...products]
+    
+    switch(sortBy) {
+      case 'price-low':
+        return sorted.sort((a, b) => a.price - b.price)
+      case 'price-high':
+        return sorted.sort((a, b) => b.price - a.price)
+      case 'name-az':
+        return sorted.sort((a, b) => a.name.localeCompare(b.name))
+      case 'name-za':
+        return sorted.sort((a, b) => b.name.localeCompare(a.name))
+      default:
+        return sorted
+    }
+  }
+
+  const sortedProducts = getSortedProducts()
+
   const categories = [
     { id: 'all', name: 'All Products' },
     { id: 'Eucalyptus Honey', name: 'Eucalyptus Honey' },
@@ -39,7 +60,6 @@ export default function ShopPage() {
     { id: 'Sunflower Honey', name: 'Sunflower Honey' },
     { id: 'Rapeseed Honey', name: 'Rapeseed Honey' },
   ]
-
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 py-12">
       <div className="max-w-7xl mx-auto px-4">
@@ -53,21 +73,47 @@ export default function ShopPage() {
           </p>
         </div>
 
-        {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setCategory(cat.id)}
-              className={`px-6 py-2 rounded-full font-semibold transition ${
-                category === cat.id
-                  ? 'bg-orange-600 text-white'
-                  : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-orange-100 dark:hover:bg-gray-700'
-              }`}
+        {/* Filters Section */}
+        <div className="mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+          {/* Category Filter */}
+          <div className="flex flex-wrap justify-center gap-3">
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setCategory(cat.id)}
+                className={`px-5 py-2 rounded-full font-semibold transition ${
+                  category === cat.id
+                    ? 'bg-orange-600 text-white'
+                    : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-orange-100 dark:hover:bg-gray-700'
+                }`}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
+
+          {/* Sort By Dropdown */}
+          <div className="flex items-center gap-3">
+            <label className="text-gray-700 dark:text-gray-300 font-semibold whitespace-nowrap">
+              Sort By:
+            </label>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-orange-500"
             >
-              {cat.name}
-            </button>
-          ))}
+              <option value="default">Default</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name-az">Name: A to Z</option>
+              <option value="name-za">Name: Z to A</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Results Count */}
+        <div className="mb-6 text-gray-600 dark:text-gray-400">
+          Showing {sortedProducts.length} product{sortedProducts.length !== 1 ? 's' : ''}
         </div>
 
         {/* Products Grid */}
@@ -75,19 +121,19 @@ export default function ShopPage() {
           <div className="text-center py-12">
             <p className="text-gray-600 dark:text-gray-400">Loading products...</p>
           </div>
-        ) : products.length === 0 ? (
+        ) : sortedProducts.length === 0 ? (
           <div className="text-center py-12">
-            <p className="text-gray-600 dark:text-gray-400">No products found.</p>
-            <Link 
-              href="/admin/products/add" 
-              className="text-orange-600 hover:text-orange-700 font-semibold mt-4 inline-block"
+            <p className="text-gray-600 dark:text-gray-400 mb-4">No products found in this category.</p>
+            <button
+              onClick={() => setCategory('all')}
+              className="text-orange-600 hover:text-orange-700 font-semibold"
             >
-              Add your first product
-            </Link>
+              View all products
+            </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {products.map((product) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {sortedProducts.map((product) => (
               <Link 
                 key={product._id} 
                 href={`/shop/${product.slug}`}
@@ -143,7 +189,7 @@ export default function ShopPage() {
                     </div>
 
                     {product.rating > 0 && (
-                      <div className="flex items-center gap-2 text-sm">
+                      <div className="flex items-center gap-2 text-sm mb-3">
                         <div className="flex text-yellow-400">
                           {'⭐'.repeat(Math.round(product.rating))}
                         </div>
@@ -153,7 +199,7 @@ export default function ShopPage() {
                       </div>
                     )}
 
-                    <button className="mt-4 w-full bg-orange-600 text-white py-2 rounded hover:bg-orange-700 transition font-semibold">
+                    <button className="w-full bg-orange-600 text-white py-2 rounded hover:bg-orange-700 transition font-semibold">
                       View Details
                     </button>
                   </div>

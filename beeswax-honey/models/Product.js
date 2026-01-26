@@ -23,10 +23,16 @@ const ProductSchema = new mongoose.Schema({
     type: Number,
   },
   category: {
-    type: String,
-    required: true,
-    enum: ['Eucalyptus Honey', 'Lychee Honey', 'Sunflower Honey', 'Rapeseed Honey'],
-  },
+  type: String,
+  enum: [
+    'Eucalyptus Honey',
+    'Lychee Honey',
+    'Sunflower Honey',
+    'Rapeseed Honey'
+  ],
+  required: true
+},
+
   image: {
     type: String,
     required: true,

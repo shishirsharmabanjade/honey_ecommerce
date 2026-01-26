@@ -10,7 +10,7 @@ export default function AddProductPage() {
     description: '',
     price: '',
     originalPrice: '',
-    category: 'honey',
+    category: '',
     image: '',
     weight: '',
     stock: '',
@@ -139,17 +139,22 @@ export default function AddProductPage() {
                 Category *
               </label>
               <select
-                name="category"
-                value={formData.category}
-                onChange={handleChange}
-                required
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:border-orange-500"
-              >
-                <option value="Eucalyptus Honey">Eucalyptus Honey</option>
-                <option value="Lychee Honey">Lychee Honey</option>
-                <option value="Sunflower Honey">Sunflower Honey</option>
-                <option value="Rapeseed Honey">Rapeseed Honey</option>
-              </select>
+  name="category"
+  value={formData.category}
+  onChange={handleChange}
+  required
+  className="w-full px-4 py-2 border rounded"
+>
+  <option value="" disabled>
+    Select category
+  </option>
+
+  <option value="Eucalyptus Honey">Eucalyptus Honey</option>
+  <option value="Lychee Honey">Lychee Honey</option>
+  <option value="Sunflower Honey">Sunflower Honey</option>
+  <option value="Rapeseed Honey">Rapeseed Honey</option>
+</select>
+
             </div>
 
             <div>

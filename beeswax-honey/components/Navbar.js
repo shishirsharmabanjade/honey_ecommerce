@@ -36,33 +36,16 @@ export default function Navbar() {
               <Link href="/" className="text-orange-600 dark:text-orange-400 font-medium hover:text-orange-700 dark:hover:text-orange-300">
                 HOME
               </Link>
-              <div className="relative group">
-  <button className="text-gray-700 dark:text-gray-300 font-medium hover:text-orange-600">
-    SHOP ▾
-  </button>
-  <div className="absolute left-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-    <Link href="/shop" className="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-500 dark:hover:bg-gray-700">
-      All Products
-    </Link>
-    <Link href="/shop?category=Eucalyptus Honey" className="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-orange-500 dark:hover:bg-gray-700">
-      Eucalyptus Honey
-    </Link>
-    <Link href="/shop?category=Lychee Honey" className="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-orange-500 dark:hover:bg-gray-700">
-      Lychee Honey
-    </Link>
-    <Link href="/shop?category=Sunflower Honey" className="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-orange-500 dark:hover:bg-gray-700">
-      Sunflower Honey
-    </Link>
-    <Link href="/shop?category=Rapeseed Honey" className="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-orange-500 dark:hover:bg-gray-700">
-     Rapeseed Honey
-    </Link>
-  </div>
-</div>
-              <div className="relative group">
-                <button className="text-gray-700 dark:text-gray-300 font-medium hover:text-orange-600 dark:hover:text-orange-400">
-                  PAGES ▾
-                </button>
-              </div>
+              
+              {/* Changed SHOP to direct link */}
+              <Link href="/shop" className="text-gray-700 dark:text-gray-300 font-medium hover:text-orange-600 dark:hover:text-orange-400">
+                SHOP
+              </Link>
+
+              <Link href="/about" className="text-gray-700 dark:text-gray-300 font-medium hover:text-orange-600 dark:hover:text-orange-400">
+                ABOUT US
+              </Link>
+
               <Link href="/blog" className="text-gray-700 dark:text-gray-300 font-medium hover:text-orange-600 dark:hover:text-orange-400">
                 BLOG
               </Link>
@@ -124,7 +107,7 @@ export default function Navbar() {
             <div className="md:hidden pb-4 space-y-3">
               <Link href="/" className="block text-orange-600 dark:text-orange-400 font-medium">HOME</Link>
               <Link href="/shop" className="block text-gray-700 dark:text-gray-300">SHOP</Link>
-              <Link href="/pages" className="block text-gray-700 dark:text-gray-300">PAGES</Link>
+              <Link href="/about" className="block text-gray-700 dark:text-gray-300">ABOUT US</Link>
               <Link href="/blog" className="block text-gray-700 dark:text-gray-300">BLOG</Link>
               <Link href="/contact" className="block text-gray-700 dark:text-gray-300">CONTACT</Link>
               <div className="pt-2">
